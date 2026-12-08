@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크리스마스 & 연말 선물 추천 · 58선</title>
+<meta name="description" content="수건부터 머플러, 면도기, 게이밍 의자까지. 크리스마스 & 연말 선물 58가지를 카테고리별로 모았습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --green:#10352b; --green-2:#1b4d3e; --red:#b3202a; --red-2:#8e1820;
+  --cream:#faf5ea; --paper:#fffdf8; --gold:#c9a24a; --ink:#1c2420; --muted:#6b7570; --line:#e8dfcb;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+
+/* Hero */
+.hero{position:relative;background:var(--green);color:#fff;text-align:center;padding:72px 20px 88px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--cream);
+  -webkit-mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 100%;mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 100%}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px) translateX(30px)}}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.28em;color:var(--gold);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero h1 em{font-style:normal;color:#ff8a8f}
+.hero p{margin-top:16px;color:#cfe0d8;font-size:clamp(14px,2vw,17px)}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative}
+.stat{background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:8px 18px;font-size:13px;backdrop-filter:blur(4px)}
+.stat b{color:var(--gold);font-weight:800}
+
+/* Toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:#faf5eaee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar-in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--green-2)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip .n{opacity:.55;font-weight:500;margin-left:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+.controls input{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 14px;outline:none}
+.controls input:focus,.controls select:focus{border-color:var(--green-2);box-shadow:0 0 0 3px #1b4d3e22}
+.controls select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;cursor:pointer}
+
+/* Grid */
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+.notice{background:var(--paper);border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--muted);margin-bottom:26px}
+.sec{margin-bottom:46px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-h h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec-h span{color:var(--red);font-weight:700;font-size:13px}
+.sec-d{color:var(--muted);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #10352b1f}
+.thumb{position:relative;aspect-ratio:1/1;background:#efe8d6;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#c9bd9c;background:repeating-linear-gradient(45deg,#f1ead8,#f1ead8 10px,#ebe3cd 10px,#ebe3cd 20px)}
+.thumb.noimg .ph{display:flex}
+.no{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
+.off{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:3px 9px}
+.body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.02em}
+.name{font-size:14.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:61px}
+.price{margin-top:auto;padding-top:6px}
+.price s{display:block;color:#9aa19d;font-size:12.5px}
+.price b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.price small{font-size:12px;color:var(--red);font-weight:700;margin-left:4px}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.links a{flex:1 1 auto;text-align:center;font-size:12.5px;font-weight:700;border-radius:9px;padding:8px 10px;background:var(--green);color:#fff;transition:.15s}
+.links a:hover{background:var(--red)}
+.links a.alt{background:transparent;color:var(--green);border:1px solid var(--green)}
+.links a.alt:hover{background:var(--green);color:#fff}
+.shop{font-size:11px;color:var(--muted);margin-top:2px}
+
+.empty{text-align:center;padding:80px 0;color:var(--muted);display:none}
+footer{background:var(--green);color:#aac2b8;text-align:center;padding:34px 20px;font-size:13px;line-height:1.8}
+footer b{color:#fff}
+#top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px #0003;opacity:0;pointer-events:none;transition:.2s}
+#top.show{opacity:1;pointer-events:auto}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.name{font-size:13.5px;min-height:57px}.price b{font-size:16px}.hero{padding:56px 16px 76px}}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <span class="eyebrow">CHRISTMAS &amp; YEAR-END GIFT GUIDE</span>
+  <h1>크리스마스 &amp; 연말<br><em>선물 추천</em> 58선</h1>
+  <p>수건부터 머플러, 면도기, 게이밍 의자까지 — 고민 끝에 고른 선물 리스트</p>
+  <div class="stats">
+    <span class="stat"><b>58</b>개 상품</span>
+    <span class="stat"><b>10</b>개 카테고리</span>
+    <span class="stat">최저 <b id="minP"></b></span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <div class="chips" id="chips"></div>
+    <div class="controls">
+      <input id="q" type="search" placeholder="브랜드 · 상품명 검색 (예: 머플러, 헬리녹스)">
+      <select id="shop"><option value="">전체 쇼핑몰</option></select>
+      <select id="sort">
+        <option value="no">추천 순서</option>
+        <option value="asc">낮은 가격순</option>
+        <option value="desc">높은 가격순</option>
+        <option value="off">할인율순</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="notice">일부 링크를 통해 구매가 발생하면 무신사·29CM 큐레이터 및 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다. 가격은 2026.12.08 판매 페이지 기준 정가와 판매가(쿠폰·카드 할인 제외)이며 수시로 바뀔 수 있습니다. 쿠팡·네이버 상품(8, 9, 29, 34, 35, 58번)은 페이지 접근이 막혀 기존 가격을 그대로 두었으니 판매 페이지에서 확인해 주세요.</div>
+  <div id="list"></div>
+  <div class="empty" id="empty">검색 결과가 없어요 🎄</div>
+</main>
+
+<footer>
+  <b>크리스마스 &amp; 연말 선물 추천</b><br>
+  원본: 스토커즈 무신사 큐레이션 · 2025년 노션 링크<br>
+  상품 이미지와 가격의 저작권은 각 판매처에 있습니다.
+</footer>
+<button id="top" aria-label="맨 위로">↑</button>
+
+<script>
+const CATS=[
+ {id:"bath",  t:"욕실 · 수건",        d:"호텔 수건과 발매트, 받으면 바로 쓰는 실속 선물", r:[1,5]},
+ {id:"home",  t:"우산 · 홈 소품 · 식기", d:"우산부터 와인잔, 수저·커트러리까지",            r:[6,15]},
+ {id:"hair",  t:"헤어 아이템",        d:"브러시, 헤어핀, 곱창밴드, 헤어밴드",               r:[16,20]},
+ {id:"cozy",  t:"포근한 겨울템",       d:"양털 부츠·양말·핸드워머로 따뜻하게",               r:[21,25]},
+ {id:"scent", t:"향 · 배스 · 세탁",    d:"입욕제, 인센스, 향초, 생활 케어",                  r:[26,35]},
+ {id:"tea",   t:"티타임 · 립케어",     d:"작지만 센스 있는 소소한 선물",                     r:[36,38]},
+ {id:"wear",  t:"머플러 · 장갑 · 모자", d:"겨울 패션 소품 모음",                              r:[39,50]},
+ {id:"watch", t:"시계 · 파자마",       d:"데일리 시계와 포근한 홈웨어",                      r:[51,53]},
+ {id:"shave", t:"전기면도기",         d:"큰맘 먹고 선물하는 그루밍 아이템",                  r:[54,56]},
+ {id:"chair", t:"게이밍 의자",        d:"오래 앉는 사람을 위한 통 큰 선물",                  r:[57,58]},
+];
+// [no, brand, name, orig, sale, text, sortPrice, links, img]
+const P=[
+[1,"송월타월","호텔컬렉션 스트라이프 솔리드 44 고리 세면타월 5장",56000,48500,"",48500,[["판매 페이지","https://store.ohou.se/goods/3023444"]],"https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-275151859445760.jpg?w=1200"],
+[2,"송월타월","레논 밴딩 고중량 호텔수건 10장",155000,88900,"",88900,[["판매 페이지","https://store.ohou.se/goods/3105490"]],"https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/5517545/1728283992324.jpg?w=1200"],
+[3,"테토","베어 에디션 솔리드 수피마 수건",23000,19900,"",19900,[["솔리드","https://curator.29cm.co.kr/short-link/goods/wz7ittdi"],["스트라이프","https://gift.kakao.com/product/10919443"]],"https://img.29cm.co.kr/item/202610/11f1cc6a1ad433bcb393f7252dd949aa.jpg"],
+[4,"송월타월","호텔컬렉션 스트라이프 솔리드 52 발매트",9900,9600,"",9600,[["판매 페이지","https://store.ohou.se/goods/4191258"]],"https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-534289606225984.jpg?w=1200"],
+[5,"디어리얼","뱀부 논슬립 타올 발매트",47900,28900,"",28900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/1g88ctco"]],"https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-406095926452224.jpg?w=1200"],
+[6,"크닙스","U.200 3단 자동 우산 (양산 겸용)",99000,75000,"",75000,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/pikwsy45"]],"https://img.29cm.co.kr/item/202504/11f023dc05ff9b96b131adae2019fe24.jpg"],
+[7,"헬리녹스","엄브렐라 원",75000,0,"",75000,[["판매 페이지","https://www.musinsa.com/curator/goods/WMxRTHiw"]],"https://image.msscdn.net/images/goods_img/20220623/2630798/2630798_1_500.jpg"],
+[8,"디테일랩","디스틱 자석 구두주걱",34900,29800,"",29800,[["판매 페이지","https://link.coupang.com/a/iZowU6vTBk"]],"https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-524017226928256.png?w=1200"],
+[9,"헬로키","향수 보관함 트레이",43000,0,"",43000,[["판매 페이지","https://smartstore.naver.com/helokishop/products/13869807857"]],"https://shop-phinf.pstatic.net/20261112_228/179447234165126SBu_JPEG/118450303434924030_273545670.jpg?type=o1000"],
+[10,"빌레로이앤보흐","보스톤 와인고블렛 2P",130000,89700,"",89700,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/ba7lk1gx"]],"https://img.29cm.co.kr/item/202511/11f0c5a239fc5feba5637b43c0dbeee6.jpg"],
+[11,"아소부","스텐 진공 보냉 위스키 온더락 쿨러",54900,27900,"",27900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/yotsp8uh"],["다른 옵션","https://curator.29cm.co.kr/short-link/goods/krtthlzw"]],"https://img.29cm.co.kr/item/202504/11f01e90dc56b88ab1318771319c4dda.jpg"],
+[12,"시리츠","이븐 수저세트",14800,0,"",14800,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/ddioi69b"]],"https://img.29cm.co.kr/item/202604/11f138d2dd3d0f83bc92d57d25af113d.jpg"],
+[13,"쓰임","머쉬룸 수저세트 4인 세트",72000,29900,"",29900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/4gtbojbx"]],"https://img.29cm.co.kr/item/202603/11f12c052fb07cd994548be549acb8e5.jpg"],
+[14,"코지테이블","티니블랑 레브 커트러리 1인 디너세트 3P",22400,11760,"",11760,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/loaceb3h"]],"https://img.29cm.co.kr/next-product/2025/07/22/eaafcbd49cfe4752a14b9be49627bd40_20250722100845.jpg"],
+[15,"엔알세라믹스","옵투스 디너 커트러리",12500,0,"",12500,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/9o1pf2db"]],"https://img.29cm.co.kr/item/202406/11ef2d4f843b26fbb9bb9d7fcee9ff67.jpg"],
+[16,"리파","하트 브러시",29800,0,"",29800,[["판매 페이지","https://www.musinsa.com/curator/goods/CjmJGUBq"]],"https://image.msscdn.net/thumbnails/images/goods_img/20231024/3653966/3653966_17556785162475_big.jpg?w=192"],
+[17,"안나수이","헤어 브러쉬",35000,0,"",35000,[["판매 페이지","https://gift.kakao.com/product/11021773"]],"https://st.kakaocdn.net/product/gift/product/20250114094445_c7f9336acda346a786cc7516a183246c.jpg"],
+[18,"썸웨어버터","MARBLE SPARKLE HAIR CLIP",49000,46550,"",46550,[["판매 페이지","https://www.musinsa.com/curator/goods/lWtzuQyd"]],"https://image.msscdn.net/thumbnails/images/goods_img/20260921/7384356/7384356_17899813475161_big.jpg?w=192"],
+[19,"영리영리","NORA SCRUNCHIE, CREPE",29000,0,"",29000,[["판매 페이지","https://www.musinsa.com/curator/goods/6XONnaGO"]],"https://image.msscdn.net/thumbnails/images/goods_img/20251222/5844560/5844560_17663609918471_big.jpg?w=192"],
+[20,"투위드","HIGH-TWIST WASHED COTTON KNIT HEADBAND",42000,0,"",42000,[["판매 페이지","https://www.musinsa.com/curator/goods/ECpgvSkn"]],"https://tuewid.com/web/product/big/202606/bd67006ab6d47a3d2308efc29d4cd8f4.png"],
+[21,"하바리움","델피니움 하바리움",47000,0,"",47000,[["판매 페이지","https://chapterone.kr/product/detail.html?product_no=14052"]],"https://cdn.imweb.me/thumbnail/20230808/22f7db31b3b68.jpg"],
+[22,"슬리핑타운","굿나잇 양털 수면부츠 풋워머",30000,25000,"",25000,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/fszhdnu9"],["다른 옵션","https://curator.29cm.co.kr/short-link/goods/wva1js40"]],"https://img.29cm.co.kr/item/202610/11f1c8a7bec1edb6b393538a7e4b4f49.png"],
+[23,"헤븐센스","네팔 히말라야 양털 수면양말",23000,0,"",23000,[["판매 페이지","https://www.musinsa.com/curator/goods/srptmrn6"]],"https://image.msscdn.net/thumbnails/images/goods_img/20251105/5689836/5689836_17942939727416_big.jpg?w=192"],
+[24,"헤븐센스","네팔 양털 핸드워머 장갑",22000,0,"",22000,[["판매 페이지","https://www.musinsa.com/curator/goods/R3cJSFbA"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261102/7678413/7678413_17935918876390_big.jpg?w=192"],
+[25,"누아트","충전식 듀얼 자석 손난로",32900,18900,"",18900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/ochdin5p"]],"https://img.29cm.co.kr/item/202610/11f1d1db9a100472aa549de76aec356c.jpg"],
+[26,"딘트","샤워팝",29000,0,"",29000,[["판매 페이지","https://www.musinsa.com/curator/goods/qpzjVNmZ"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261020/7561079/7561079_17936917865947_big.jpg?w=192"],
+[27,"언카인드홈","러버 인센스 위스키 3EA",88000,0,"",88000,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/idgguixn"]],"https://chapterone.kr/web/product/big/202412/054f9b73acd1320c12fce88ce41c91c1.png"],
+[28,"자주","레몬 페퍼민트 엡섬 배쓰 솔트",11900,0,"",11900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/vaefopc7"]],"https://shop-phinf.pstatic.net/20250408_8/1744075647547wqCUH_JPEG/30151073373197869_288350814.jpg?type=o1000"],
+[29,"바스로망","히노끼 입욕제",10200,0,"",10200,[["판매 페이지","https://link.coupang.com/a/iZn9HYNPye"]],"https://item-shopping.c.yimg.jp/i/n/oosaki_4901080579416"],
+[30,"산타마리아노벨라","카르타 다르메니아 종이 방향제",41000,0,"",41000,[["판매 페이지","https://gift.kakao.com/product/13703014"]],"https://st.kakaocdn.net/product/gift/product/20260612135437_e25cb778f94040ff84bb5211eea360b1.jpg"],
+[31,"옵타움","페이퍼 인센스 48회분",25000,17900,"",17900,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/6bfkmzwu"]],"https://img.29cm.co.kr/item/202501/11efd7c7f22661908f0a4db02b0bbc72.jpg"],
+[32,"인센스월드","HAKO 인센스 페이퍼",65000,0,"",65000,[["판매 페이지","https://gift.kakao.com/product/3629763"],["다른 옵션","https://gift.kakao.com/product/3629769"]],"https://st.kakaocdn.net/product/gift/product/20211121193858_cb5a07177a0e44db836c817d07a1fd94.jpg"],
+[33,"우드윅","라지 향초",44900,0,"",44900,[["판매 페이지","https://gift.kakao.com/product/54646"]],"https://st.kakaocdn.net/product/gift/product/20260805154114_f9ce564961634197ad85a82eae324b94.jpg"],
+[34,"카포드","듀얼코어 4in1 브라이트닝 캡슐세탁세제 30개입",30900,20650,"",20650,[["판매 페이지","https://link.coupang.com/a/iZiSVY04No"]],"https://cdn.011st.com/11dims/resize/1000x1000/quality/75/11src/dl/v2/0/3/4/3/7/9/KAodi/3729034379_148695309.jpg"],
+[35,"랩신","섬유 항균제 상쾌한 솔잎향 리필",9900,6800,"",6800,[["판매 페이지","https://link.coupang.com/a/iZn3npkr3Q"]],"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/768994110475636-eed2fa08-2802-410e-8780-3fdcf120459a.jpg"],
+[36,"라부르켓","립 밤 14g",29000,27550,"",27550,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/0afe5kgg"]],"https://img.29cm.co.kr/item/202604/11f13c8ea0d2114e85ee0d82436d7af5.jpg"],
+[37,"TWG TEA","티테디",31500,0,"",31500,[["판매 페이지","https://gift.kakao.com/product/13592732"]],"https://st.kakaocdn.net/product/gift/product/20260519111051_2a0dd36d346c44c1b439b20365f5fe96.png"],
+[38,"자일리톨스톤","페퍼민트 부스터 70g 3개입",23700,0,"",23700,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/3b2yzl0e"]],"https://img.29cm.co.kr/item/202607/11f18672711f342596456dc87ec661cb.jpg"],
+[39,"수아레 우먼","캐시10 울90 소피 스카프",45000,29900,"",29900,[["판매 페이지","https://www.musinsa.com/curator/goods/hHo70Jvi"]],"https://image.msscdn.net/thumbnails/images/goods_img/20260119/5907144/5907144_17687883751065_big.jpg?w=192"],
+[40,"타티아나","코지 허그 울 100 숄 머플러",72000,57600,"",57600,[["판매 페이지","https://www.musinsa.com/curator/goods/ag8hK3uN"]],"https://image.msscdn.net/thumbnails/images/goods_img/20241031/4577821/4577821_17327739416560_big.jpg?w=192"],
+[41,"질바이질스튜어트","캐시울 솔리드 머플러",88000,70400,"",70400,[["판매 페이지","https://www.musinsa.com/curator/goods/JWiW7z62"]],"https://image.msscdn.net/thumbnails/images/goods_img/20231005/3605606/3605606_17899790947196_big.jpg?w=192"],
+[42,"폴로 랄프 로렌 칠드런","케이블 니트 코튼 스카프",99000,0,"",99000,[["판매 페이지","https://www.musinsa.com/curator/goods/0CbrPqIF"],["다른 옵션","https://www.musinsa.com/curator/goods/eLb6IBg2"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261027/7633290/7633290_17937595779294_big.jpg?w=192"],
+[43,"비비안 웨스트우드","자수 로고 머플러 화이트 와인",145000,0,"",145000,[["판매 페이지","https://kream.co.kr/products/382230"]],"https://kream-phinf.pstatic.net/MjAyNTExMDdfMTMy/MDAxNzYyNDk1NjI4MTUx.F-R1JT-I_KZ0ioDJK0mFWypVSmO9HwhoSXweUnJN0oMg._BRI97CgqmYLauiLk1RW2WFEiCqOhj30ohDpJFObrlog.PNG/a_fa787eb13dda46c5a284bc4c49074b2c.png"],
+[44,"아크네 스튜디오","내로우 울 프린지 머플러 라이트 그레이 멜란지",380000,234000,"",234000,[["판매 페이지","https://kream.co.kr/products/73440"]],"https://kream-phinf.pstatic.net/MjAyNTEyMDFfMjgz/MDAxNzY0NTU0OTY3MzYw.h0kpQQ9m2K7Il08LXl7JCDz5yRaNCF2CYXVCrujE9hYg.mwLJPSD_Y_ueB7jXBE6yXIQ1OcPp9eSJQurQy9EfHzYg.PNG/a_7197593d42a2479f8c3196aba76d315e.png"],
+[45,"더니트컴퍼니","울 캐시미어 니트 글러브",69900,29900,"",29900,[["판매 페이지","https://www.musinsa.com/curator/goods/Js4U53yK"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261027/7630549/7630549_17937738251490_big.jpg?w=192"],
+[46,"이스트로그","서바이벌 글러브",74000,0,"",74000,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/hkh3grti"]],"https://img.29cm.co.kr/next-product/2022/09/19/0e7e81115f924be9a0e9b3cae2ee9032_20220919215218.jpg"],
+[47,"이스트로그","라이플 글러브",78000,0,"",78000,[["판매 페이지","https://curator.29cm.co.kr/short-link/goods/awas3hrr"]],"https://img.29cm.co.kr/item/202310/11ee6767bfd90fcf8a7fa19d276b160d.jpg"],
+[48,"마틴콕스","리스트웜 글러브",37900,14400,"",14400,[["판매 페이지","https://www.musinsa.com/curator/goods/VZfWtA0w"]],"https://image.msscdn.net/thumbnails/images/goods_img/20241106/4593747/4593747_17328530091063_500.jpg"],
+[49,"노아","코어 로고 비니",59000,0,"",59000,[["판매 페이지","https://www.musinsa.com/curator/goods/sbJJppQB"]],"https://image.msscdn.net/thumbnails/images/goods_img/20260723/6909196/6909196_17905818249364_big.jpg?w=192"],
+[50,"모이프","리버시블 니트 캡 슬레이트 블루",69000,0,"",69000,[["판매 페이지","https://www.musinsa.com/curator/goods/ovLOsucr"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261002/7447828/7447828_17912736061907_big.jpg?w=192"],
+[51,"카시오","F-84W 디지털 워치 MisterBoys 커스텀 블랙",138000,0,"",138000,[["판매 페이지","https://iamshop-online.com/product/1222-%EC%88%9C%EC%B0%A8%EB%B0%9C%EC%86%A1-casio-%EC%B9%B4%EC%8B%9C%EC%98%A4-casio-f-84w-digital-watch-customized-by-misterboys/66960/"]],"https://iamshop-online.com/web/product/big/202611/ff8bf305f86c5f6d897a748a2e922fde.jpg"],
+[52,"탑텐","공용 벨루어 파자마 세트",49900,0,"",49900,[["판매 페이지","https://www.musinsa.com/curator/goods/ft4asken"]],"https://cf.product-image.s.zigzag.kr/original/d/2026/10/26/47189_202610261109020963_15645.jpeg"],
+[53,"자주","남성 밍크 플리스 플랫 카라 파자마 세트 다크 블루",59900,0,"",59900,[["판매 페이지","https://www.musinsa.com/curator/goods/w3nw2rbu"]],"https://image.msscdn.net/thumbnails/images/goods_img/20261015/7534367/7534367_17920572277050_big.jpg?w=192"],
+[54,"필립스","i9000 프레스티지 XP9213/73",549000,406000,"",406000,[["판매 페이지","https://www.musinsa.com/curator/goods/n6WmmJyW"]],"https://image.msscdn.net/thumbnails/images/goods_img/20250411/5015858/5015858_17443385528172_big.jpg?w=192"],
+[55,"파나소닉","람대쉬 5중날 ES-L550U",349000,296650,"",296650,[["판매 페이지","https://www.musinsa.com/curator/goods/W8yZHMM8"]],"https://image.msscdn.net/thumbnails/images/goods_img/20250805/5293607/5293607_17544634415483_big.jpg?w=192"],
+[56,"브라운","시리즈 6 62-B7000CC",254000,0,"",254000,[["판매 페이지","https://www.musinsa.com/curator/goods/iPkqtbsF"]],"https://image.msscdn.net/thumbnails/images/goods_img/20240402/4018490/4018490_17254994085829_big.jpg?w=192"],
+[57,"제닉스","뉴 아레나 X 제로 블랙 게이밍 의자",204000,0,"",204000,[["판매 페이지","https://www.musinsa.com/curator/goods/gZqJnSz7"]],"https://image.msscdn.net/thumbnails/images/goods_img/20231012/3622791/3622791_16970966304820_big.jpg?w=192"],
+[58,"에이픽스","GC001 울프 게이밍 의자",189000,0,"",189000,[["판매 페이지","https://link.coupang.com/a/iZnIzu1Y0O"]],"https://shop-phinf.pstatic.net/20260107_163/17677629030791w5O5_JPEG/22447926967788862_430538772.jpg?type=o1000"],
+].map(a=>({no:a[0],brand:a[1],name:a[2],orig:a[3],sale:a[4],txt:a[5],n:a[6],links:a[7],img:a[8]}));
+
+const SHOPS=[["ohou.se","오늘의집"],["29cm","29CM"],["kakao","카카오 선물하기"],["musinsa","무신사"],["coupang","쿠팡"],["naver","네이버 스마트스토어"],["kream","KREAM"]];
+const shopOf=u=>(SHOPS.find(s=>u.includes(s[0]))||[0,"기타 스토어"])[1];
+P.forEach(p=>{
+  p.cat=CATS.find(c=>p.no>=c.r[0]&&p.no<=c.r[1]).id;
+  p.shop=shopOf(p.links[0][1]);
+  p.pct=(p.orig&&p.sale)?Math.round((1-p.sale/p.orig)*100):0;
+});
+const won=n=>n.toLocaleString("ko-KR")+"원";
+document.getElementById("minP").textContent=won(Math.min(...P.map(p=>p.n)));
+
+const $=id=>document.getElementById(id);
+let cat="all";
+
+// chips
+$("chips").innerHTML=[`<button class="chip on" data-c="all">전체<span class="n">${P.length}</span></button>`,
+ ...CATS.map(c=>`<button class="chip" data-c="${c.id}">${c.t}<span class="n">${P.filter(p=>p.cat===c.id).length}</span></button>`)].join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo({top:document.querySelector(".toolbar").offsetTop+ (document.querySelector(".hero").offsetHeight)-0,behavior:"smooth"});};
+// shops
+[...new Set(P.map(p=>p.shop))].forEach(s=>$("shop").insertAdjacentHTML("beforeend",`<option>${s}</option>`));
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(p){
+  const price=p.sale?`<s>${won(p.orig)}</s><b>${won(p.sale)}</b><small>${p.pct}%</small>`
+    :p.txt?`${p.orig?`<s>${won(p.orig)}</s>`:""}<b>${esc(p.txt)}</b>`
+    :`<b>${won(p.orig)}</b>`;
+  const img=p.img?`<img src="${esc(p.img)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">`:"";
+  return `<article class="card">
+    <div class="thumb ${p.img?"":"noimg"}">${img}<div class="ph">${esc(p.brand[0])}</div>
+      <span class="no">${p.no}</span>${p.pct?`<span class="off">${p.pct}%</span>`:""}</div>
+    <div class="body">
+      <div class="brand">${esc(p.brand)}</div>
+      <h3 class="name">${esc(p.name)}</h3>
+      <div class="price">${price}</div>
+      <div class="shop">${p.shop}</div>
+      <div class="links">${p.links.map((l,i)=>`<a class="${i?"alt":""}" href="${l[1]}" target="_blank" rel="noopener sponsored">${l[0]}</a>`).join("")}</div>
+    </div></article>`;
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase(), sh=$("shop").value, so=$("sort").value;
+  let items=P.filter(p=>(cat==="all"||p.cat===cat)&&(!sh||p.shop===sh)&&(!q||(p.brand+" "+p.name).toLowerCase().includes(q)));
+  const out=$("list");
+  $("empty").style.display=items.length?"none":"block";
+  if(so==="no"){
+    out.innerHTML=CATS.map(c=>{const it=items.filter(p=>p.cat===c.id);if(!it.length)return"";
+      return `<section class="sec"><div class="sec-h"><h2>${c.t}</h2><span>${it.length}개</span></div><p class="sec-d">${c.d}</p><div class="grid">${it.map(card).join("")}</div></section>`}).join("");
+  }else{
+    items.sort(so==="asc"?(a,b)=>a.n-b.n:so==="desc"?(a,b)=>b.n-a.n:(a,b)=>b.pct-a.pct||a.no-b.no);
+    out.innerHTML=`<section class="sec"><div class="sec-h"><h2>${{asc:"낮은 가격순",desc:"높은 가격순",off:"할인율순"}[so]}</h2><span>${items.length}개</span></div><div class="grid">${items.map(card).join("")}</div></section>`;
+  }
+}
+["q","shop","sort"].forEach(id=>$(id).addEventListener("input",render));
+render();
+
+// snow
+$("snow").innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s;opacity:${.3+Math.random()*.6}"></i>`).join("");
+// to top
+const tb=$("top");addEventListener("scroll",()=>tb.classList.toggle("show",scrollY>600));
+tb.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>
