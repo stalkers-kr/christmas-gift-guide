@@ -205,7 +205,7 @@ const P=[
 [58,"에이픽스","GC001 울프 게이밍 의자",167000,0,"",167000,[["판매 페이지","https://link.coupang.com/a/jn41zjzE4q"]],"https://shop-phinf.pstatic.net/20260107_163/17677629030791w5O5_JPEG/22447926967788862_430538772.jpg?type=o1000"],
 ].map(a=>({no:a[0],brand:a[1],name:a[2],orig:a[3],sale:a[4],txt:a[5],n:a[6],links:a[7],img:a[8]}));
 
-const SHOPS=[["ohou.se","오늘의집"],["ozip.me","오늘의집"],["gift-link.kakao.com","카카오 선물하기"],["29cm","29CM"],["kakao","카카오 선물하기"],["musinsa","무신사"],["coupang","쿠팡"],["naver","네이버 스마트스토어"],["kream","KREAM"]];
+const SHOPS=[["gift-link.kakao.com","카카오 선물하기"],["29cm","29CM"],["kakao","카카오 선물하기"],["musinsa","무신사"],["coupang","쿠팡"],["naver","네이버 스마트스토어"],["kream","KREAM"]];
 const shopOf=u=>(SHOPS.find(s=>u.includes(s[0]))||[0,"기타 스토어"])[1];
 P.forEach(p=>{
   p.cat=CATS.find(c=>p.no>=c.r[0]&&p.no<=c.r[1]).id;
