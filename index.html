@@ -222,7 +222,7 @@ let cat="all";
 $("chips").innerHTML=[`<button class="chip on" data-c="all">전체<span class="n">${P.length}</span></button>`,
  ...CATS.map(c=>`<button class="chip" data-c="${c.id}">${c.t}<span class="n">${P.filter(p=>p.cat===c.id).length}</span></button>`)].join("");
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;
-  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo({top:document.querySelector(".toolbar").offsetTop+ (document.querySelector(".hero").offsetHeight)-0,behavior:"smooth"});};
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render();scrollTo({top:$("list").getBoundingClientRect().top+scrollY-document.querySelector(".toolbar").offsetHeight,behavior:"smooth"});};
 // shops
 [...new Set(P.map(p=>p.shop))].forEach(s=>$("shop").insertAdjacentHTML("beforeend",`<option>${s}</option>`));
 
